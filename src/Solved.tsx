@@ -22,11 +22,13 @@ export function Solved() {
     const legs = [...section.querySelectorAll<HTMLElement>('.legs li')]
     let shown = -1
     return {
-      draw(progress, _, still) {
+      draw(progress, dt, still) {
         const t = still ? 1 : clamp(progress / 0.62)
         // Settles slowly on the last few
-        const value = TOTAL * (1 - (1 - t) ** 2)
-        if (value === shown) return
+        const goal = Math.round(TOTAL * (1 - (1 - t) ** 2))
+        if (goal === shown) return
+        // Rolls to a whole number, so the wheels never rest between two digits
+        const value = still || shown < 0 || Math.abs(goal - shown) < 0.02 ? goal : shown + (goal - shown) * Math.min(1, dt * 9)
         shown = value
         wheels.forEach((w, i) => w.style.setProperty('--at', String(wheel(value, wheels.length - 1 - i))))
         let before = 0
@@ -42,14 +44,12 @@ export function Solved() {
   return (
     <section className="solved long" data-step="solved" ref={ref}>
       <div className="hold">
-        <div>
-          <h2><span className="sr-only">{TOTAL} </span>Data structures and algorithms problems solved</h2>
-          <p className="odometer" aria-hidden="true">
-            {DIGITS.map((d, i) => (
-              <span key={i} style={{ '--at': d } as CSSProperties}><i>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n, k) => <b key={k}>{n}</b>)}</i></span>
-            ))}
-          </p>
-        </div>
+        <h2><span className="sr-only">{TOTAL} </span>Data structures and algorithms problems solved</h2>
+        <p className="odometer" aria-hidden="true">
+          {DIGITS.map((d, i) => (
+            <span key={i} style={{ '--at': d } as CSSProperties}><i>{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n, k) => <b key={k}>{n}</b>)}</i></span>
+          ))}
+        </p>
         <ul className="legs">
           {solved.map((s) => <li className="on" key={s.kind} style={{ '--n': s.count } as CSSProperties}><b>{s.count}</b> <span>{s.kind}</span></li>)}
         </ul>

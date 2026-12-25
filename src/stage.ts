@@ -19,7 +19,8 @@ const WIDE: Record<string, Pose> = {
   projects: pose({ x: 15, y: 3.8, yaw: 1.2, pitch: 0.2, glow: 0.48, ground: 0.5, posts: 0 }),
   skills: pose({ y: 3.2, pitch: 0.12, gap: 3.4, spread: 0.75, glow: 0.7 }),
   rating: pose({ x: 9, y: 2.4, pitch: 0.2, bend: -2.4, glow: 0.24, ground: 0.35, posts: 0 }),
-  solved: pose({ x: 9, y: 2.4, pitch: 0.26, bend: -2.4, glow: 0.12, ground: 0.15, posts: 0 }),
+  // Looking left puts the road beside the count, and looking up keeps it below
+  solved: pose({ yaw: 0.36, pitch: 0.15, gap: 4, glow: 0.9 }),
   signs: pose({ y: 2.6, pitch: 0.1, gap: 2.4, speed: 1.25 }),
   contact: pose({ x: 14, y: 4.2, bend: 1.6, pitch: 0, spread: 1.7 }),
 }
@@ -29,6 +30,7 @@ const NARROW: Record<string, Pose> = {
   about: pose({ gap: 4, spread: 1.4, fov: 64, pitch: -0.02 }),
   experience: pose({ x: 3, y: 34, pitch: -1.25, wave: 4, glow: 0.2, ground: 0.4 }),
   projects: pose({ x: 15, y: 5, yaw: 1.2, pitch: 0.2, glow: 0.35, ground: 0.4 }),
+  solved: pose({ x: 9, y: 2.4, pitch: 0.26, bend: -2.4, glow: 0.12, ground: 0.15, posts: 0 }),
   signs: pose({ y: 2.6, pitch: 0.1, gap: 2.4, speed: 1.25, fov: 70 }),
   contact: pose({ x: 6, y: 5, bend: 1.2, pitch: -0.05, fov: 62, spread: 1.5 }),
 }
@@ -54,7 +56,7 @@ const RUNNERS: Record<string, Place> = {
   projects: { ...RUNNER, x: -1.5, s: 1.6 },
   skills: { ...RUNNER, x: 4.4, s: 13 },
   rating: { ...RUNNER, x: 0, s: 30, show: 0 },
-  solved: { ...RUNNER, x: 0, s: 30, show: 0 },
+  solved: { ...RUNNER, x: 0, s: 21 },
   signs: { ...RUNNER, x: 0, s: 14 },
   contact: { ...RUNNER, x: 9.2, s: 11.5, turn: 0.25, run: 0 },
 }
